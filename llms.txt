@@ -1,0 +1,24 @@
+# kims6305-bjk (BJ Kim)
+
+> Accounting, tax, big data analytics and applied AI. Agent skills, MCP servers and automation tools built with evidence: each repository states what was measured and what is unverified.
+
+License: all repositories are source-available, non-commercial (not open source). Forks on GitHub are welcome; commercial use, redistribution outside a GitHub fork and AI-training collection need written permission. Re-implementations made with access to the source must credit the original repository.
+
+## Repositories
+
+- [adb-android-phone-agent-pilot](https://github.com/kims6305-bjk/adb-android-phone-agent-pilot): AAPAP — let an AI agent drive a real Android phone over adb (source-available)
+- [app-security-guardian](https://github.com/kims6305-bjk/app-security-guardian): Local-only security checks for web apps you own: white-box scan (Semgrep/gitleaks/osv-scanner), black-box headers/traversal/CORS, signature-based attack (nuclei). 한국어/English.
+- [aside-combination-jev](https://github.com/kims6305-bjk/aside-combination-jev): Fail-closed, receipt-backed browser action harness (clean-room aside_jav) with Hermes skill
+- [aside-mcp-gateway](https://github.com/kims6305-bjk/aside-mcp-gateway): Share one logged-in Aside browser with many AI agents over MCP — with a human approval gate the agent can't approve itself.
+- [chatgpt-web-jjonku-writer](https://github.com/kims6305-bjk/chatgpt-web-jjonku-writer): Use the ChatGPT web allowance to read, edit, test and PR a local repo through an OpenAI Secure Tunnel and a guarded stdio MCP writer.
+- [cinematic-html-deck](https://github.com/kims6305-bjk/cinematic-html-deck): Agent skill: build a presentation as one HTML file of 3D scenes, verify it by machine, record to mp4.
+- [kakao-agent-router](https://github.com/kims6305-bjk/kakao-agent-router): KakaoTalk bot router: owner-only tool calls + chat interview to add Hermes skills or Python plugins (unofficial LOCO transport, ToS risk)
+- [n8n-to-agent-conversion](https://github.com/kims6305-bjk/n8n-to-agent-conversion): Turn n8n workflows into Hermes agent skills — deterministic templates, nested sub-workflows, OAuth LLM (no API key)
+- [openworld-social-rpg](https://github.com/kims6305-bjk/openworld-social-rpg): chat, game etc
+- [pareto-measurement-gates](https://github.com/kims6305-bjk/pareto-measurement-gates): 자기개선 후보를 채택할지 파레토 전선으로 판정하는 게이트 + 그 판정을 지탱하는 계측 규율. 사전등록·계기검침·부재증명 실측 포함.
+- [remote-disk-scope](https://github.com/kims6305-bjk/remote-disk-scope): Analyze and auto-organize a remote PC's disk over SSH without installing anything. Move-only cleanup with undo. Python stdlib.
+- [winbox-mcp](https://github.com/kims6305-bjk/winbox-mcp): SSH로 붙는 일회용 Windows 샌드박스 MCP — 엑셀 애드인·설치기 시험, 모르는 exe 동적분석 (stdlib Python + PowerShell)
+
+## Profile
+
+- [GitHub profile](https://github.com/kims6305-bjk)
