@@ -17,6 +17,7 @@ License: all repositories are source-available, non-commercial (not open source)
 - [openworld-social-rpg](https://github.com/kims6305-bjk/openworld-social-rpg): chat, game etc
 - [pareto-measurement-gates](https://github.com/kims6305-bjk/pareto-measurement-gates): 자기개선 후보를 채택할지 파레토 전선으로 판정하는 게이트 + 그 판정을 지탱하는 계측 규율. 사전등록·계기검침·부재증명 실측 포함.
 - [remote-disk-scope](https://github.com/kims6305-bjk/remote-disk-scope): Analyze and auto-organize a remote PC's disk over SSH without installing anything. Move-only cleanup with undo. Python stdlib.
+- [claude-duet-agent-bridge](https://github.com/kims6305-bjk/claude-duet-agent-bridge): Any AI agent → Claude Duet via the official Slack connector or a direct browser route (~10s answers; unofficial, ToS risk). Stdlib only.
 - [winbox-mcp](https://github.com/kims6305-bjk/winbox-mcp): SSH로 붙는 일회용 Windows 샌드박스 MCP — 엑셀 애드인·설치기 시험, 모르는 exe 동적분석 (stdlib Python + PowerShell)
 
 ## Profile
