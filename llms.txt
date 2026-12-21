@@ -20,6 +20,14 @@ License: all repositories are source-available, non-commercial (not open source)
 - [claude-duet-agent-bridge](https://github.com/kims6305-bjk/claude-duet-agent-bridge): Any AI agent → Claude Duet via the official Slack connector or a direct browser route (~10s answers; unofficial, ToS risk). Stdlib only.
 - [winbox-mcp](https://github.com/kims6305-bjk/winbox-mcp): SSH로 붙는 일회용 Windows 샌드박스 MCP — 엑셀 애드인·설치기 시험, 모르는 exe 동적분석 (stdlib Python + PowerShell)
 
+## Live demos
+
+Single-file HTML decks made with cinematic-html-deck.
+
+- [하루만큼 먼 곳 — 보이저 1·2호 (Korean)](https://kims6305-bjk.github.io/demo/voyager.html): On 2026-11-18 Voyager 1 reached one light-day from Earth, the first human-made object to do so (source: NASA release 26-098, 2026-11-19).
+- [One Light-Day Away — Voyager 1 and 2 (English)](https://kims6305-bjk.github.io/demo/voyager-en.html): the same deck with English captions.
+- [THE EXPLOSION](https://kims6305-bjk.github.io/demo/baseline.html): the bundled baseline deck on the intelligence explosion; its topic and numbers are a demonstration only.
+
 ## Profile
 
 - [GitHub profile](https://github.com/kims6305-bjk)
