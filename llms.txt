@@ -22,8 +22,9 @@ License: varies by repository — the LICENSE file in each repository is authori
 
 ## Live demos
 
-Single-file HTML decks made with cinematic-html-deck.
+Pages and single-file HTML decks made with cinematic-html-deck.
 
+- [cinematic-html-deck introduction (English)](https://kims6305-bjk.github.io/cinematic/): a page whose film moves with the scroll. [Korean](https://kims6305-bjk.github.io/cinematic/ko.html).
 - [하루만큼 먼 곳 — 보이저 1·2호 (Korean)](https://kims6305-bjk.github.io/demo/voyager.html): On 2026-11-18 Voyager 1 reached one light-day from Earth, the first human-made object to do so (source: NASA release 26-098, 2026-11-19).
 - [One Light-Day Away — Voyager 1 and 2 (English)](https://kims6305-bjk.github.io/demo/voyager-en.html): the same deck with English captions.
 - [THE EXPLOSION](https://kims6305-bjk.github.io/demo/baseline.html): the bundled baseline deck on the intelligence explosion; its topic and numbers are a demonstration only.

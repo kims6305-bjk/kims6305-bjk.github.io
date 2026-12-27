@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>cinematic-html-deck: presentations that play like a short film</title>
+<meta name="description" content="An agent skill that builds a presentation as one HTML file of 3D scenes, checks the numbers on screen against your facts, and records it to mp4.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:title" content="cinematic-html-deck: presentations that play like a short film">
+<meta property="og:description" content="An agent skill that builds a presentation as one HTML file of 3D scenes, checks the numbers on screen against your facts, and records it to mp4.">
+<meta property="og:url" content="https://kims6305-bjk.github.io/cinematic/">
+<meta property="og:image" content="https://kims6305-bjk.github.io/cinematic/card.jpg">
+<link rel="canonical" href="https://kims6305-bjk.github.io/cinematic/">
+<link rel="alternate" hreflang="en" href="https://kims6305-bjk.github.io/cinematic/">
+<link rel="alternate" hreflang="ko" href="https://kims6305-bjk.github.io/cinematic/ko.html">
+<link rel="icon" href="frames/desktop-a1f5153d47/icon.png">
+<style>
+:root{--ink:rgb(12 14 17);--accent:#e0a078;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:var(--ink);color:#fff;font:400 1rem/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif;word-break:keep-all;overflow-wrap:break-word}
+a{color:inherit}
+a:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.stage{--s:1;--top:4.5rem;--hold:0;--gut:clamp(1.5rem,6vw,6rem);--col:min(34rem,40vw);position:relative;isolation:isolate}
+.pic{position:absolute;z-index:-1;top:0;left:0;width:100%;height:100vh;height:100svh;overflow:hidden}
+.pic img,.pic canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:80.0% 50%}
+.top{position:absolute;z-index:2;inset:0 0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem 1.5rem;padding:1.25rem var(--gut) 4rem;font-size:.9375rem;font-weight:600;line-height:1.5;pointer-events:none;background:linear-gradient(rgb(12 14 17/.62) calc(100% - 4rem),rgb(12 14 17/.3) calc(100% - 2.4rem),rgb(12 14 17/.09) calc(100% - 1rem),rgb(12 14 17/0))}
+.top>*{pointer-events:auto}
+.top nav{display:flex;flex-wrap:wrap;gap:1.25rem}
+.top a{text-underline-offset:.35em;text-decoration-color:var(--accent)}
+.copy{position:relative;padding:3.5rem var(--gut)}
+.copy:first-of-type{display:flex;align-items:flex-end;justify-content:start;min-height:100vh;min-height:100svh;padding:var(--top) var(--gut) 6.5rem}
+.text{position:relative;width:100%;max-width:var(--col);font-size:calc(var(--s)*1.0625rem);isolation:isolate}
+/* shade behind the words only: full strength under the text, soft towards the film */
+.copy:first-of-type .text:before,.on .text:before{content:"";position:absolute;z-index:-1;inset:-13rem;left:calc(var(--gut)*-1);right:-26vw;bottom:-100vh;background:rgb(12 14 17/.7);pointer-events:none;
+--x:linear-gradient(to right,#000 calc(100% - 25vw),#0009 calc(100% - 17vw),#0002 calc(100% - 7vw),#0000);--y:linear-gradient(#0000,#0002 4rem,#0009 8.5rem,#000 12rem);-webkit-mask:var(--x),var(--y);-webkit-mask-composite:source-in;mask:var(--x),var(--y);mask-composite:intersect}
+.kicker{display:flex;align-items:center;gap:.75em;margin-bottom:1em;font-size:.875em;font-weight:600;line-height:1.4}
+.kicker:before{content:"";flex:none;width:1.75em;height:2px;background:var(--accent)}
+h1,h2{font-size:calc(var(--s)*clamp(1.75rem,3.5vw,3.5rem));font-weight:800;line-height:1.2;letter-spacing:-.025em;text-wrap:balance}
+.body{margin-top:1.1em;text-wrap:pretty}
+.go{display:inline-block;margin-top:1.5em;padding:.6em 1.25em;background:var(--accent);color:#0c0e11;font-weight:700;line-height:1.4;text-decoration:none;border-radius:2px}
+.go:hover{text-decoration:underline;text-underline-offset:.25em}
+.cue,.bar,.pic canvas{display:none}
+.after{position:relative;background:var(--ink)}
+.after img{max-width:100%;height:auto}
+/* the walk, switched on by the script once the first picture is ready */
+.on{height:calc(100vh + 4458px);height:calc(100svh + 4458px)}
+.on .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.on .pic canvas{display:block}
+.on .copy,.on .copy:first-of-type{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:start;min-height:0;padding:var(--top) var(--gut) 6.5rem;opacity:0;pointer-events:none}
+.on .now .text{pointer-events:auto}
+.on .cue{position:absolute;left:var(--gut);bottom:2rem;display:flex;align-items:center;gap:.75rem;font-size:.875rem;line-height:1.4}
+.cue:before{content:"";width:.5rem;height:.5rem;margin:0 .25rem .25rem;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.on .bar{position:absolute;z-index:2;left:0;bottom:0;display:block;width:100%;height:3px;background:var(--accent);transform:scaleX(0);transform-origin:0 0}
+@media (max-width:500px),(max-height:500px){.pic img,.pic canvas{object-position:59.0% 50%}}
+/* portrait screens: film above, words on solid ground below */
+@media (max-aspect-ratio:999/1000){
+.stage{--col:40rem;--hold:.36}
+.pic{height:58vh;height:58svh}
+.stage .copy:first-of-type,.on .stage .copy{justify-content:start;padding-bottom:4.25rem}
+.stage .copy .text:before{inset:-6rem calc(var(--gut)*-1) -100vh;background:linear-gradient(rgb(12 14 17/0),rgb(12 14 17/.8) 5.5rem,var(--ink) 11rem);-webkit-mask:none;mask:none}
+.pic:after{content:"";position:absolute;inset:auto 0 0;height:7rem;background:linear-gradient(rgb(12 14 17/0),var(--ink))}
+.on .cue{left:var(--gut);bottom:1.25rem}
+}
+@media (max-aspect-ratio:999/1000) and (min-width:600px){.pic{height:70vh;height:70svh}}
+/* low screens and upright films: film on one half, words on the other */
+@media (max-height:500px) and (min-aspect-ratio:1/1){
+.stage{--col:calc(100vw - var(--gut)*2.5 - min(50vw,100vh*.8667));--hold:.36}
+.pic{left:auto;right:auto;right:0;width:min(50%,100vh*.8667)}
+.stage .copy .text:before{content:none}
+.text{max-width:min(var(--col),36rem)}
+}
+@media (max-height:500px) and (min-aspect-ratio:1/1){
+.stage{--gut:clamp(1.25rem,4vw,3rem)}
+.top{padding-top:.75rem}
+.stage .copy:first-of-type,.on .stage .copy{padding-bottom:2.75rem}
+.text{font-size:calc(var(--s)*.9375rem)}
+h1,h2{font-size:calc(var(--s)*1.625rem)}
+.kicker{margin-bottom:.6em}.body{margin-top:.7em;line-height:1.55}.go{margin-top:.9em;padding:.45em 1em}
+.on .cue{bottom:.75rem}
+}
+</style>
+</head>
+<body>
+<section class="walk">
+<div class="stage" data-walk="off">
+<header class="top"><span>cinematic-html-deck</span><nav aria-label="Language"><a href="ko.html" lang="ko" hreflang="ko">한국어</a></nav></header>
+<div class="pic"><picture><source media="(max-width:500px),(max-height:500px)" srcset="frames/phone-e02abd3402/00000.webp"><img src="frames/desktop-a1f5153d47/00000.webp" alt="" fetchpriority="high"></picture><canvas aria-hidden="true"></canvas></div>
+<article class="copy"><div class="text"><p class="kicker">cinematic-html-deck</p><h1>Presentations that play like a short film</h1><p class="body">Your AI agent builds the whole deck as one HTML file of 3D scenes.</p></div></article>
+<article class="copy"><div class="text"><p class="kicker">This shot is code too</p><h2>No camera was used</h2><p class="body">The factory does not exist. Its buildings and fog are written in code and rendered in Blender. A deck can open with a shot like this.</p><a class="go" href="https://github.com/kims6305-bjk/cinematic-html-deck/blob/main/references/film-opening.md">See the film opening</a></div></article>
+<article class="copy"><div class="text"><p class="kicker">For all the spectacle</p><h2>The numbers stay put</h2><p class="body">The text on screen is read back and checked against your fact list, and the list against the screen.</p><a class="go" href="https://github.com/kims6305-bjk/cinematic-html-deck/blob/main/references/quality-gates.md">See the checks</a></div></article>
+<article class="copy"><div class="text"><p class="kicker">Voyager 1 and 2, 16 scenes</p><h2>Try a finished deck</h2><p class="body">Made in one run from public NASA pages. Only the captions were translated afterwards.</p><a class="go" href="../demo/voyager-en.html">Open the deck</a></div></article>
+<p class="cue">Scroll to move the film</p>
+<div class="bar"></div>
+</div>
+</section>
+<main class="after">
+<style>.ch{max-width:1080px;margin:0 auto;padding:96px 24px;word-break:keep-all;line-height:1.65}.ch h2{font-size:clamp(26px,3.4vw,40px);line-height:1.2;margin:0 0 28px}.ch section+section{margin-top:88px}.ch .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}.ch .g a{color:inherit;text-decoration:none}.ch img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;margin-bottom:14px}.ch h3{margin:0 0 6px;font-size:20px}.ch p{margin:0;max-width:62ch}.ch pre{white-space:pre-wrap;overflow-wrap:anywhere;border-left:2px solid #e0a078;background:#0d0f12;color:#e8e4dc;padding:18px 20px;font-size:14px;margin:20px 0 0}.ch ul{margin:0;padding-left:1.1em}.ch li{margin:.5em 0;max-width:62ch}.ch .cta{display:inline-block;margin-top:32px;padding:14px 24px;background:#e0a078;color:#17110c;font-weight:700;text-decoration:none}</style><div class="ch"><section><h2>What it makes</h2><div class="g"><a href="../demo/voyager-en.html"><img src="voyager-scenes.jpg" alt="" loading="lazy"><h3>Free mode</h3><p>You fix the facts and the model decides the rest. The Voyager deck took 91 minutes.</p></a><a href="https://github.com/kims6305-bjk/cinematic-html-deck/blob/main/references/doc3d.md"><img src="doc3d-sample.jpg" alt="" loading="lazy"><h3>3D documentary</h3><p>One place changing over the years, timed to narration.</p></a><a href="https://github.com/kims6305-bjk/cinematic-html-deck/blob/main/references/promo-poster.md"><img style="object-position:50% 0" src="poster-sample.jpg" alt="" loading="lazy"><h3>Poster</h3><p>A moving cover where the title passes behind the subject of your photo.</p></a></div></section><section><h2>Install</h2><p>Copy it into the skill folder of an agent that loads skills, such as Claude Code or Hermes. You need Chrome and Python 3.9 or later.</p><pre>git clone https://github.com/kims6305-bjk/cinematic-html-deck.git
+mkdir -p ~/.claude/skills
+cp -R cinematic-html-deck ~/.claude/skills/</pre></section><section><h2>Before you start</h2><ul><li>The automatic checks show that scenes render and numbers match. Whether a deck looks good is still your call.</li><li>Scenes are framed for landscape. On a phone held upright, labels shrink or get cut off.</li><li>The licence is source-available for non-commercial use. It is not an open-source licence.</li></ul><a class="cta" href="https://github.com/kims6305-bjk/cinematic-html-deck">View on GitHub</a></section></div>
+
+</main>
+<script>
+(() => {
+const C = {"d": "frames/desktop-a1f5153d47", "p": "frames/phone-e02abd3402", "at": [0, 48, 96, 147], "move": [672, 672, 714], "rest": 600};
+const walk = document.querySelector('.walk'), stage = walk.firstElementChild, find = s => stage.querySelector(s);
+const canvas = find('canvas'), poster = find('img'), bar = find('.bar'), cue = find('.cue'), head = find('.top');
+const copies = [...stage.querySelectorAll('.copy')], last = C.at.length - 1, stride = C.move.map(m => m + C.rest);
+const ctx = canvas.getContext && canvas.getContext('2d');
+if (!ctx || !window.createImageBitmap || !window.IntersectionObserver) return;
+const small = matchMedia('(max-width:500px),(max-height:500px)'), still = matchMedia('(prefers-reduced-motion:reduce)');
+const KEEP = 16, AHEAD = 6;      // decoded pictures held at most; neighbours decoded in advance
+let dir, set = 0, files, pics, asked, tries, queue, flying, busy;
+let on = false, live = false, seen = false, want = C.at[0], shown = -1, now = 0, raf = 0, hold = 0, laid = false;
+
+// Compressed files: stops first, then an ever finer grid, so any place in the film soon has a near picture.
+function open(folder) {
+  dir = folder; set++; flying = 0; busy = false;
+  if (pics) pics.forEach(b => b.close());
+  files = new Map(); pics = new Map(); asked = new Set(); tries = {};
+  plan();
+}
+function plan() {
+  const s = new Set(C.at);
+  if (!still.matches) for (let step = 32; step >= 1; step /= 2) for (let n = C.at[0]; n <= C.at[last]; n += step) s.add(n);
+  queue = [...s].reverse();
+}
+function fetchMore() {
+  if (!on || !live) return;
+  if (!asked.has(want) && flying < 8) load(want);
+  while (flying < 6 && queue.length) { const n = queue.pop(); if (!asked.has(n)) load(n); }
+}
+function load(n) {
+  const im = new Image(), mine = set;
+  asked.add(n); flying++;
+  im.onload = () => { if (mine === set) { flying--; files.set(n, im); decode(); fetchMore(); } };
+  im.onerror = () => {
+    if (mine !== set) return;
+    flying--; tries[n] = (tries[n] || 0) + 1;
+    if (tries[n] < 4) setTimeout(() => { if (mine === set) { asked.delete(n); queue.push(n); fetchMore(); } }, 700 * tries[n]);
+    fetchMore();
+  };
+  im.src = dir + '/' + String(n).padStart(5, '0') + '.webp';
+}
+function near(map) {
+  let best = -1;
+  for (const n of map.keys()) if (best < 0 || Math.abs(n - want) < Math.abs(best - want)) best = n;
+  return best;
+}
+// Decoded pictures: one at a time, the wanted one first, then its neighbours; the farthest are closed.
+function decode() {
+  if (busy || !live || !files) return;
+  let n = near(files);
+  for (let d = 1; pics.has(n) && d <= AHEAD * 2; d++) {
+    const m = want + (d % 2 ? 1 : -1) * Math.ceil(d / 2);
+    if (files.has(m) && !pics.has(m)) n = m;
+  }
+  if (n < 0 || pics.has(n)) return;
+  const mine = set;
+  busy = true;
+  createImageBitmap(files.get(n)).then(b => {
+    if (mine !== set) return b.close();
+    busy = false; pics.set(n, b);
+    while (pics.size > KEEP) {
+      const far = [...pics.keys()].reduce((a, k) => Math.abs(k - want) > Math.abs(a - want) ? k : a);
+      pics.get(far).close(); pics.delete(far);
+    }
+    draw(); decode();
+  }, () => { if (mine === set) { busy = false; files.delete(n); decode(); } });
+}
+function draw() {
+  const n = near(pics);
+  if (n < 0 || n === shown) return;
+  const b = pics.get(n);
+  if (canvas.width !== b.width || canvas.height !== b.height) { canvas.width = b.width; canvas.height = b.height; }
+  ctx.drawImage(b, 0, 0);
+  stage.dataset.shown = shown = n;
+  if (!on && !seen) { seen = true; layout(); }
+}
+
+// Scroll position -> film frame and words.
+const put = (el, key, v) => { if (el.style[key] !== v) el.style[key] = v; };
+function update() {
+  raf = 0;
+  if (!on) return;
+  const all = walk.offsetHeight - stage.offsetHeight, gone = Math.min(all, Math.max(0, -walk.getBoundingClientRect().top));
+  let k = 0, y = gone;
+  while (k < last && y >= stride[k]) y -= stride[k++];
+  let f = k < last ? Math.max(0, (y - C.rest) / C.move[k]) : 0;
+  if (still.matches) { k += f >= .5 ? 1 : 0; f = 0; }
+  want = k < last ? Math.round(C.at[k] + f * (C.at[k + 1] - C.at[k])) : C.at[last];
+  now = f > .5 ? k + 1 : k;
+  const fade = Math.min(.25, .48 - hold);              // words are gone before the next ones come
+  copies.forEach((c, i) => {
+    const o = i === k ? 1 - (f - hold) / fade : i === k + 1 ? 1 - (1 - f - hold) / fade : 0;
+    put(c, 'opacity', String(Math.min(1, Math.max(0, o))));
+    c.classList.toggle('now', o > .5);
+    if (o <= 0 && c.contains(document.activeElement)) document.activeElement.blur();
+  });
+  put(cue, 'opacity', String(Math.max(0, 1 - gone / (C.rest * .6))));
+  put(bar, 'transform', 'scaleX(' + (gone / all).toFixed(4) + ')');
+  stage.dataset.want = want;
+  draw(); fetchMore(); decode();
+}
+const kick = () => { if (!raf) raf = requestAnimationFrame(update); };
+const startOf = k => walk.getBoundingClientRect().top + scrollY + stride.slice(0, k).reduce((a, b) => a + b, 0) + (k ? C.rest / 2 : 0);
+
+// The browser restores the scroll before the walk has its full height, so after a reload or "back" we do it.
+const PLACE = 'scroll-film:' + location.pathname;
+function recall() {
+  const nav = performance.getEntriesByType('navigation')[0];
+  if (!nav || nav.type === 'navigate') return null;
+  try { const y = sessionStorage.getItem(PLACE); return y === null ? null : +y; } catch { return null; }
+}
+// Turn the walk on if all words fit the screen, else keep the plain page. The reader keeps their place.
+function layout() {
+  if (!seen) return;
+  const first = !laid, was = on, end = walk.getBoundingClientRect().bottom;
+  const at = was ? now : copies.reduce((a, c, i) => c.getBoundingClientRect().top < innerHeight / 2 ? i : a, 0);
+  walk.classList.add('on');
+  hold = +getComputedStyle(stage).getPropertyValue('--hold');  // where words stand clear of the film they stay longer
+  stage.style.setProperty('--top', head.offsetHeight - 48 + 'px');
+  on = [1, .92, .85].some(s => {
+    stage.style.setProperty('--s', s);
+    const top = head.getBoundingClientRect().bottom - 60, foot = cue.getBoundingClientRect().top;
+    return copies.every(c => { const r = c.firstElementChild.getBoundingClientRect(); return r.top >= top && r.bottom <= foot; });
+  });
+  if (!on) { walk.classList.remove('on'); stage.style.setProperty('--s', 1); copies.forEach(c => c.style.opacity = ''); }
+  stage.dataset.walk = on ? 'on' : 'off';
+  laid = true;
+  if (was !== on) {
+    const kept = on && first ? recall() : null;
+    if (kept !== null) scrollTo({top: kept, behavior: 'instant'});
+    else if (end <= 0) scrollBy({top: walk.getBoundingClientRect().bottom - end, behavior: 'instant'});
+    else if (at) scrollTo({top: on ? startOf(at) : copies[at].getBoundingClientRect().top + scrollY, behavior: 'instant'});
+  }
+  update();
+}
+
+stage.addEventListener('focusin', e => {
+  const i = copies.findIndex(c => c.contains(e.target));
+  if (on && i >= 0 && !copies[i].classList.contains('now')) { scrollTo({top: startOf(i), behavior: 'instant'}); update(); }
+});
+// Listen to the scroll only while the walk can be seen.
+let inView = false;
+function wake() {
+  const next = inView && !document.hidden;
+  if (next === live) return;
+  if (!next) { cancelAnimationFrame(raf); update(); }
+  live = next;
+  (live ? addEventListener : removeEventListener)('scroll', kick, {passive: true});
+  if (live) { update(); decode(); }
+}
+new IntersectionObserver(es => { inView = es[es.length - 1].isIntersecting; wake(); }).observe(stage);
+document.addEventListener('visibilitychange', wake);
+addEventListener('resize', layout);
+addEventListener('pagehide', () => { if (on) try { sessionStorage.setItem(PLACE, scrollY); } catch {} });
+still.addEventListener('change', () => { plan(); update(); });
+// A window that grows out of phone size needs the big pictures; a phone never does, turned or not.
+small.addEventListener('change', () => { if (!small.matches && dir === C.p) { open(C.d); shown = -1; update(); } });
+
+function begin() {
+  if (!poster.naturalWidth) return;
+  open(poster.currentSrc.includes(C.p + '/') ? C.p : C.d);
+  poster.src = poster.currentSrc;                       // keep this one picture whatever the window does
+  poster.parentNode.querySelector('source').remove();
+  load(C.at[0]);
+}
+poster.complete ? begin() : poster.addEventListener('load', begin, {once: true});
+})();
+</script>
+</body>
+</html>
