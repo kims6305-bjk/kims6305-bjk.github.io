@@ -2,12 +2,12 @@
 
 > Accounting, tax, big data analytics and applied AI. Agent skills, MCP servers and automation tools built with evidence: each repository states what was measured and what is unverified.
 
-License: varies by repository — the LICENSE file in each repository is authoritative. Open source: MIT (n8n-to-agent-conversion, claude-duet-agent-bridge), Apache-2.0 (pareto-measurement-gates), AGPL-3.0 (aside-combination-jev, aside-mcp-gateway, chatgpt-web-jjonku-writer, winbox-mcp). The other repositories (adb-android-phone-agent-pilot, app-security-guardian, cinematic-html-deck, kakao-agent-router, openworld-social-rpg, remote-disk-scope) use the kims6305-bjk Source-Available Non-Commercial License 1.0 (not open source): forks on GitHub are welcome; commercial use, redistribution outside a GitHub fork and AI-training collection need written permission; re-implementations made with access to the source must credit the original repository.
+License: varies by repository — the LICENSE file in each repository is authoritative. Open source: MIT (n8n-to-agent-conversion, claude-duet-agent-bridge, jiwon-jjak, korean-web-ai-direct, report-templates-ko, sitetouch, soulproof), Apache-2.0 (pareto-measurement-gates), AGPL-3.0 (aside-combination-jev, aside-mcp-gateway, chatgpt-web-jjonku-writer, winbox-mcp). The other repositories (adb-android-phone-agent-pilot, app-security-guardian, cinematic-html-deck, kakao-agent-router, openworld-social-rpg, remote-disk-scope) use the kims6305-bjk Source-Available Non-Commercial License 1.0 (not open source): forks on GitHub are welcome; commercial use, redistribution outside a GitHub fork and AI-training collection need written permission; re-implementations made with access to the source must credit the original repository.
 
 ## Repositories
 
 - [adb-android-phone-agent-pilot](https://github.com/kims6305-bjk/adb-android-phone-agent-pilot): AAPAP — let an AI agent drive a real Android phone over adb (source-available) [License: Source-available non-commercial]
-- [app-security-guardian](https://github.com/kims6305-bjk/app-security-guardian): Local-only security checks for web apps you own: white-box scan (Semgrep/gitleaks/osv-scanner), black-box headers/traversal/CORS, signature-based attack (nuclei). 한국어/English. [License: Source-available non-commercial]
+- [app-security-guardian](https://github.com/kims6305-bjk/app-security-guardian): Local-only security checks for web apps you own: white-box scan (Semgrep/gitleaks/osv-scanner), black-box headers/traversal/CORS, signature-based attack (nuclei), and a read-only MCP server check. 한국어/English. [License: Source-available non-commercial]
 - [aside-combination-jev](https://github.com/kims6305-bjk/aside-combination-jev): Fail-closed, receipt-backed browser action harness (clean-room aside_jav) with Hermes skill [License: AGPL-3.0]
 - [aside-mcp-gateway](https://github.com/kims6305-bjk/aside-mcp-gateway): Share one logged-in Aside browser with many AI agents over MCP — with a human approval gate the agent can't approve itself. [License: AGPL-3.0]
 - [chatgpt-web-jjonku-writer](https://github.com/kims6305-bjk/chatgpt-web-jjonku-writer): Use the ChatGPT web allowance to read, edit, test and PR a local repo through an OpenAI Secure Tunnel and a guarded stdio MCP writer. [License: AGPL-3.0]
@@ -19,6 +19,11 @@ License: varies by repository — the LICENSE file in each repository is authori
 - [remote-disk-scope](https://github.com/kims6305-bjk/remote-disk-scope): Analyze and auto-organize a remote PC's disk over SSH without installing anything. Move-only cleanup with undo. Python stdlib. [License: Source-available non-commercial]
 - [claude-duet-agent-bridge](https://github.com/kims6305-bjk/claude-duet-agent-bridge): Any AI agent → Claude Duet via the official Slack connector or a direct browser route (~10s answers; unofficial, ToS risk). Stdlib only. [License: MIT]
 - [winbox-mcp](https://github.com/kims6305-bjk/winbox-mcp): SSH로 붙는 일회용 Windows 샌드박스 MCP — 엑셀 애드인·설치기 시험, 모르는 exe 동적분석 (stdlib Python + PowerShell) [License: AGPL-3.0]
+- [jiwon-jjak](https://github.com/kims6305-bjk/jiwon-jjak): 내 경험만으로 자소서를 쓰고 검사하는 MCP. 공고 찾기, 회사 조사, 과장 검사. Claude·Codex용 [License: MIT]
+- [korean-web-ai-direct](https://github.com/kims6305-bjk/korean-web-ai-direct): Ask Korean web AIs (Daum Eeumcube, SKT A., Kakao Toktok-baksa) from Claude Code, Codex, Hermes or OpenClaw via their web APIs. One Python file, agent skill, QR re-login. Unofficial APIs. [License: MIT]
+- [report-templates-ko](https://github.com/kims6305-bjk/report-templates-ko): 엑셀·워드·PDF·말로 된 자료를 한국어 보고 화면으로 만드는 HTML 템플릿 모음. 정리는 쓰던 AI가, 계산과 합계 대조는 템플릿이 합니다. [License: MIT]
+- [sitetouch](https://github.com/kims6305-bjk/sitetouch): Click anything on your running site, change it, and get the change in your code. Works from your phone and with any coding agent. [License: MIT]
+- [soulproof](https://github.com/kims6305-bjk/soulproof): Proof your SOUL.md before it ships: blind cross-vendor review, sealed sets, preregistered gate. [License: MIT]
 
 ## Live demos
 
